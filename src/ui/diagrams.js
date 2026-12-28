@@ -1,55 +1,8 @@
 /**
  * Antimetal 风格矢量图形与蓝图插图库：
- * 1. Hero 放射状节点拓扑图（暖灰纸面 + 曜石/琥珀/苔藓绿/赤陶橙节点）
- * 2. 四大项目暗色曜石面板矢量架构图（1px 工程线条 + 高对比文字）
- * 3. 3 个真实 Bad Case 工程蓝图线框图（浅灰网格底 + 靛蓝制图线）
+ * 1. 四大项目暗色曜石面板矢量架构图（1px 工程线条 + 高对比文字）
+ * 2. 3 个真实 Bad Case 工程蓝图线框图（浅灰网格底 + 靛蓝制图线）
  */
-
-export function renderHeroRadialTopology() {
-  const cx = 240;
-  const cy = 205;
-  // 确定性伪随机环状节点（保证每次渲染一致、优雅疏密有致）
-  const nodes = [
-    [0, 58, 7, '#141413'], [42, 64, 5, '#6c7f3b'], [92, 56, 6, '#c88a2b'], [148, 62, 5, '#141413'],
-    [206, 58, 6, '#d46238'], [264, 60, 5, '#141413'], [316, 62, 7, '#6c7f3b'],
-    [16, 98, 5, '#c88a2b'], [56, 108, 6, '#141413'], [82, 102, 4, '#6c7f3b'], [114, 112, 8, '#141413'],
-    [142, 96, 4, '#c88a2b'], [172, 108, 6, '#d46238'], [196, 98, 4, '#141413'], [228, 110, 7, '#6c7f3b'],
-    [258, 96, 5, '#d46238'], [288, 108, 6, '#141413'], [322, 100, 4, '#c88a2b'], [346, 106, 5, '#141413'],
-    [8, 146, 5, '#141413'], [28, 152, 8, '#d46238'], [50, 142, 4, '#c88a2b'], [72, 156, 6, '#141413'],
-    [98, 144, 5, '#6c7f3b'], [126, 158, 4, '#d46238'], [152, 146, 7, '#c88a2b'], [182, 154, 4, '#141413'],
-    [204, 142, 6, '#6c7f3b'], [234, 158, 5, '#141413'], [262, 146, 7, '#c88a2b'], [284, 154, 4, '#d46238'],
-    [308, 144, 6, '#141413'], [334, 156, 8, '#6c7f3b'], [352, 140, 4, '#c88a2b'],
-    [22, 182, 4, '#6c7f3b'], [66, 176, 5, '#d46238'], [118, 180, 4, '#141413'], [166, 174, 5, '#6c7f3b'],
-    [220, 178, 4, '#c88a2b'], [274, 174, 5, '#141413'], [318, 178, 4, '#d46238'], [348, 176, 3, '#141413']
-  ];
-
-  const lines = [];
-  const circles = [];
-
-  for (const [deg, radius, r, color] of nodes) {
-    const rad = (deg * Math.PI) / 180;
-    const x = +(cx + Math.cos(rad) * radius).toFixed(1);
-    const y = +(cy + Math.sin(rad) * radius).toFixed(1);
-    lines.push(`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#141413" stroke-opacity="0.16" stroke-width="0.9"/>`);
-    circles.push(`<circle cx="${x}" cy="${y}" r="${r}" fill="${color}"/>`);
-  }
-
-  return `
-    <svg class="hero-topology-svg" viewBox="0 0 480 410" role="img" aria-label="确定性规则引擎与多节点核销拓扑图" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="${cx}" cy="${cy}" r="184" fill="none" stroke="#141413" stroke-opacity="0.06" stroke-dasharray="3 4"/>
-      <circle cx="${cx}" cy="${cy}" r="118" fill="none" stroke="#141413" stroke-opacity="0.08"/>
-      ${lines.join('')}
-      ${circles.join('')}
-      <circle cx="${cx}" cy="${cy}" r="15" fill="#141413"/>
-      <circle cx="${cx}" cy="${cy}" r="5" fill="#f4f3ee"/>
-      <g transform="translate(116, 18)">
-        <rect x="0" y="0" width="248" height="28" rx="14" fill="#f6f5f1" stroke="rgba(20,20,19,0.16)" stroke-width="1"/>
-        <circle cx="14" cy="14" r="3.5" fill="#c88a2b"/>
-        <text x="26" y="18" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="0.06em" fill="#141413">60 ORDERS · 57 MATCHED · 0.00 ERR</text>
-      </g>
-    </svg>
-  `;
-}
 
 function darkArrow(x1, y1, x2, y2, markerId) {
   return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#6c7078" stroke-width="1.35" marker-end="url(#${markerId})"/>`;

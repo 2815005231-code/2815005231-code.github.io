@@ -3,11 +3,11 @@
  */
 
 import { PROFILE } from './config/profile.js';
-import { renderHeroRadialTopology } from './ui/diagrams.js';
 import { escapeHtml } from './ui/escape.js';
 import { initEvalView } from './ui/evalView.js';
 import { ICONS } from './ui/icons.js';
 import { renderBadCases, renderProjectsSection } from './ui/projectsView.js';
+import { initHeroTopology } from './ui/topology.js';
 import { initWorkbench } from './ui/workbench.js';
 
 function initHeroAndFooter() {
@@ -17,7 +17,6 @@ function initHeroAndFooter() {
   document.querySelector('#heroHeadline').textContent = PROFILE.roleHeadline;
   document.querySelector('#heroSummary').textContent = PROFILE.heroSummary;
   document.querySelector('#heroTargetRole').textContent = `${PROFILE.targetCity} · ${PROFILE.targetRoles}`;
-  document.querySelector('#heroVisual').innerHTML = renderHeroRadialTopology();
 
   const metricsEl = document.querySelector('#heroMetrics');
   metricsEl.innerHTML = PROFILE.heroMetrics
@@ -75,11 +74,19 @@ renderBadCases(document.querySelector('#badCasesContainer'));
 
 const evalController = initEvalView(document.querySelector('#evalContainer'));
 
-initWorkbench({
+let workbenchController = null;
+const topologyController = initHeroTopology({
+  container: document.querySelector('#heroVisual'),
+  onSelectException: (exc) => workbenchController?.openExceptionDetail(exc),
+  onSelectMatch: (match) => workbenchController?.focusMatch(match)
+});
+
+workbenchController = initWorkbench({
   container: document.querySelector('#workbenchContainer'),
   aiConfigDialog: document.querySelector('#aiConfigDialog'),
   detailDialog: document.querySelector('#detailDialog'),
-  onSampleBytesLoaded: (bytes) => evalController.updateSampleBytes(bytes)
+  onSampleBytesLoaded: (bytes) => evalController.updateSampleBytes(bytes),
+  onResultUpdated: (result) => topologyController.update(result)
 });
 
 const providerSelect = document.querySelector('#aiProviderSelect');

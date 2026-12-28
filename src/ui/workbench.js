@@ -19,7 +19,8 @@ export function initWorkbench({
   container,
   aiConfigDialog,
   detailDialog,
-  onSampleBytesLoaded
+  onSampleBytesLoaded,
+  onResultUpdated
 }) {
   const state = {
     sourceLabel: '尚未加载账表',
@@ -154,6 +155,7 @@ export function initWorkbench({
       state.busy = false;
       renderStatus();
       renderResults();
+      if (state.result && onResultUpdated) onResultUpdated(state.result);
     }
   }
 
@@ -616,4 +618,21 @@ export function initWorkbench({
   });
 
   loadBuiltInSample();
+
+  return {
+    openExceptionDetail,
+    focusMatch(match) {
+      if (!state.result) return;
+      state.activeTab = 'matches';
+      if (match?.isCrossMonth) {
+        state.onlyCrossMonth = true;
+        state.matchFilter = 'ALL';
+      } else {
+        state.onlyCrossMonth = false;
+        state.matchFilter = match?.matchType || 'ALL';
+      }
+      renderResults();
+      document.getElementById('workbench')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
 }
