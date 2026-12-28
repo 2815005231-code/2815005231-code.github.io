@@ -166,8 +166,7 @@ body {
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
 }
 
-.nav-pill-links a,
-.nav-ghost-link {
+.nav-pill-links a {
   text-decoration: none;
   color: var(--ink-secondary);
   font-size: 12.5px;
@@ -176,8 +175,7 @@ body {
   transition: color 0.15s ease;
 }
 
-.nav-pill-links a:hover,
-.nav-ghost-link:hover {
+.nav-pill-links a:hover {
   color: var(--ink);
 }
 
@@ -196,30 +194,6 @@ body {
 .brand-glyph {
   color: var(--ink);
   flex-shrink: 0;
-}
-
-.nav-pill-actions {
-  padding-right: 5px;
-  gap: 12px;
-}
-
-.nav-cta-link {
-  display: inline-flex;
-  align-items: center;
-  height: 30px;
-  padding: 0 14px;
-  border-radius: 999px;
-  background: var(--ink);
-  color: var(--paper-white);
-  text-decoration: none;
-  font-size: 12.5px;
-  font-weight: 600;
-  white-space: nowrap;
-  transition: background-color 0.15s ease;
-}
-
-.nav-cta-link:hover {
-  background: #2c2c29;
 }
 
 /* 版心容器与章节头 */
@@ -1794,7 +1768,6 @@ dialog::backdrop {
   }
 
   .nav-pill-brand {
-    order: -1;
     padding: 0 13px;
     font-size: 14px;
   }
@@ -1806,10 +1779,6 @@ dialog::backdrop {
 
   .nav-pill-links a {
     font-size: 12px;
-  }
-
-  .nav-pill-actions {
-    display: none;
   }
 
   .section-wrap {
