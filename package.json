@@ -1,0 +1,19 @@
+{
+  "name": "yin-ai-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "殷允震个人求职作品集官网与企业级财务对账 AI 浏览器工作台",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173 --strictPort",
+    "test": "node --test tests/verify_parity.test.mjs"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}

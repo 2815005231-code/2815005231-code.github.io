@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>殷允震 · AI 应用落地与自动化作品集</title>
+  <meta name="description" content="殷允震个人求职作品集：企业级财务对账 AI 在线工作台、PRISM 棱镜英语、Auto Video Editor 工作流与玻璃方盒 3D 沙盒。" />
+  <link rel="stylesheet" href="./src/styles/main.css" />
+</head>
+<body>
+  <!-- 分体悬浮胶囊顶栏（参考 Antimetal） -->
+  <header class="floating-nav-wrap">
+    <nav class="floating-nav" aria-label="主导航">
+      <div class="nav-pill nav-pill-links">
+        <a href="#workbench">工作台</a>
+        <a href="#projects">四大项目</a>
+        <a href="#evals">评测档案</a>
+      </div>
+
+      <a href="#top" class="nav-pill nav-pill-brand">
+        <svg class="brand-glyph" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <rect x="6.5" y="2" width="3" height="3" rx="0.5"/>
+          <rect x="2" y="6.5" width="3" height="3" rx="0.5"/>
+          <rect x="6.5" y="6.5" width="3" height="3" rx="0.5"/>
+          <rect x="11" y="6.5" width="3" height="3" rx="0.5"/>
+          <rect x="2" y="11" width="3" height="3" rx="0.5"/>
+          <rect x="11" y="11" width="3" height="3" rx="0.5"/>
+        </svg>
+        <span id="brandName">殷允震</span>
+      </a>
+
+      <div class="nav-pill nav-pill-actions">
+        <a class="nav-ghost-link" href="#contact">源码与联系</a>
+        <a class="nav-cta-link" href="#workbench">体验 Demo</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Hero 编辑排版首屏（暖灰纸面 + 衬线大标题 + 右侧放射拓扑图） -->
+    <section class="hero section-wrap">
+      <div class="hero-copy">
+        <span class="mono-eyebrow" id="heroBadge"></span>
+        <h1 class="serif-display" id="heroTitle">殷允震</h1>
+        <p class="hero-role mono" id="heroTargetRole"></p>
+        <p class="hero-headline serif-sub" id="heroHeadline"></p>
+        <p class="hero-summary" id="heroSummary"></p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="#workbench">立即体验财务对账工作台</a>
+          <a class="btn btn-bracket btn-lg" href="#projects">浏览四大项目架构</a>
+        </div>
+        <div class="hero-metrics" id="heroMetrics" aria-label="关键量化指标"></div>
+      </div>
+      <div class="hero-visual" id="heroVisual" aria-hidden="true"></div>
+    </section>
+
+    <!-- 深曜石暗色舞台：托起高对比纯白财务对账交互工作台 -->
+    <section id="workbench" class="obsidian-band">
+      <div class="section-wrap obsidian-inner">
+        <div class="split-head split-head-dark">
+          <div>
+            <span class="mono-eyebrow mono-eyebrow-dark">01 · LIVE WORKBENCH</span>
+            <h2 class="serif-title">财务 / Excel 对账自动化 AI 工作台</h2>
+          </div>
+          <p class="head-aside">
+            与本地 Python V1 规则引擎 1:1 对齐：内置 60+60 笔真实脱敏账表，也支持上传你的 CSV / XLSX 现场核销并导出 3-Sheet 审计报告。
+          </p>
+        </div>
+        <div id="workbenchContainer"></div>
+      </div>
+    </section>
+
+    <!-- 四大项目交互陈列室（左 4 张线框角标卡 + 右暗色工程预览画布） -->
+    <section id="projects" class="section-wrap section-padded">
+      <div class="split-head">
+        <div>
+          <span class="mono-eyebrow">02 · DELIVERED SYSTEMS</span>
+          <h2 class="serif-title">四个已交付系统，一套工程方法论。</h2>
+        </div>
+        <p class="head-aside">
+          涵盖企业级财务自动化、端到端 AI 产品、Workflow 编排与 3D 交互沙盒。点击左侧任一卡片，右侧实时切换其白盒架构图与量化结果。
+        </p>
+      </div>
+      <div id="projectsContainer"></div>
+    </section>
+
+    <!-- 评测与真实 Bad Case 研究蓝图 -->
+    <section id="evals" class="section-wrap section-padded">
+      <div class="split-head">
+        <div>
+          <span class="mono-eyebrow">03 · EVALUATION &amp; FIELD NOTES</span>
+          <h2 class="serif-title">边界压力评测与真实排错档案。</h2>
+        </div>
+        <p class="head-aside">
+          用可复验的自动化断言替代主观感受，把每一次真实踩坑固化为规则与工程防呆。
+        </p>
+      </div>
+      <div id="evalContainer"></div>
+
+      <div class="sub-section-head">
+        <span class="mono-eyebrow">FIELD NOTES · 03 CASES</span>
+        <h3 class="serif-sub">3 个真实 Bad Case 归因闭环</h3>
+        <p>全部沉淀自已上线与本地验收项目，按“现象 → 底层根因 → 工程修复 → 规范防呆”记录。</p>
+      </div>
+      <div class="badcase-grid" id="badCasesContainer"></div>
+    </section>
+  </main>
+
+  <footer id="contact" class="site-footer">
+    <div class="section-wrap footer-wrap" id="footerContact"></div>
+  </footer>
+
+  <!-- 原生模态弹窗：配置在线大模型 API -->
+  <dialog id="aiConfigDialog" closedby="any" aria-labelledby="aiDialogTitle">
+    <form method="dialog" class="modal-form">
+      <div class="modal-head">
+        <h2 id="aiDialogTitle" class="serif-sub">配置在线大模型异常归因</h2>
+        <button type="button" class="icon-btn" data-close-dialog="aiConfigDialog" aria-label="关闭弹窗">×</button>
+      </div>
+      <p class="modal-desc">
+        默认关闭并使用零成本“离线规则归因”。开启后大模型仅接收规则层筛出的少数异常文字，绝不碰金额计算；Key 仅存当前页面内存，不写入任何本地存储。
+      </p>
+      <label class="form-switch">
+        <input type="checkbox" id="aiEnabledToggle" />
+        <span>开启在线大模型归因（失败自动回退离线规则）</span>
+      </label>
+      <label class="form-field">
+        <span>接口类型</span>
+        <select id="aiProviderSelect">
+          <option value="gemini">Google Gemini Interactions API（推荐）</option>
+          <option value="openai">OpenAI 兼容接口（DeepSeek / 智谱 / 代理）</option>
+        </select>
+      </label>
+      <label class="form-field" id="openaiBaseUrlRow" hidden>
+        <span>Base URL（需支持浏览器 CORS）</span>
+        <input type="url" id="aiBaseUrlInput" placeholder="https://api.openai.com/v1" />
+      </label>
+      <label class="form-field">
+        <span>模型名称</span>
+        <input type="text" id="aiModelInput" value="gemini-3.6-flash" />
+      </label>
+      <label class="form-field">
+        <span>API Key</span>
+        <input type="password" id="aiKeyInput" autocomplete="off" placeholder="留空则保持离线规则归因" />
+      </label>
+      <div class="modal-actions">
+        <button type="submit" value="cancel" class="btn">取消</button>
+        <button type="submit" value="save" class="btn btn-primary" autofocus>保存并重新归因</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- 原生模态弹窗：异常单据审计溯源详情 -->
+  <dialog id="detailDialog" closedby="any" aria-labelledby="detailDialogTitle">
+    <div class="modal-form">
+      <div class="modal-head">
+        <h2 id="detailDialogTitle" class="serif-sub">异常审计溯源详情</h2>
+        <button type="button" class="icon-btn" data-close-dialog="detailDialog" aria-label="关闭弹窗">×</button>
+      </div>
+      <div id="detailDialogBody"></div>
+      <form method="dialog" class="modal-actions">
+        <button type="submit" value="close" class="btn btn-primary" autofocus>关闭</button>
+      </form>
+    </div>
+  </dialog>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
