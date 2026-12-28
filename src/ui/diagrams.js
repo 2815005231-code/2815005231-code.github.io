@@ -110,19 +110,16 @@ export function renderArchitectureDiagram(projectId) {
   }
 
   return wrapDarkSvg(
-    '玻璃方盒 · 月夜仙境海港',
+    'Knowledge Distiller 本地资料蒸馏与安全知识库助手',
     markerId,
     [
-      darkNode(10, 40, 154, 62, '共享 3D 资产层', 'SRC/ASSETS/*.JS · 9', 'light'),
-      darkArrow(166, 56, 204, 40, markerId),
-      darkArrow(166, 86, 204, 102, markerId),
-      darkNode(206, 14, 164, 50, '海港主场景 index', 'GLSL · 6 CAVES', 'blue'),
-      darkNode(206, 78, 164, 52, '单品精修管理台', '360° · DIMENSION LAB', 'default'),
-      darkArrow(372, 39, 410, 60, markerId),
-      darkArrow(372, 104, 410, 82, markerId),
-      darkNode(412, 40, 162, 62, '环境与材质状态机', 'PBR · HDRI · 7 WEATHERS', 'amber'),
-      darkArrow(576, 71, 608, 71, markerId),
-      darkNode(610, 40, 140, 62, 'GitHub Actions', 'MULTI-PAGE DEPLOY', 'default')
+      darkNode(8, 40, 150, 62, '多格式只读扫描与剪枝', 'OS.WALK · SHA-256', 'default'),
+      darkArrow(160, 71, 182, 71, markerId),
+      darkNode(184, 40, 144, 62, '两级隐私拦截与脱敏', 'BLACKLIST · 5 REGEX', 'amber'),
+      darkArrow(330, 71, 352, 71, markerId),
+      darkNode(354, 32, 198, 78, '离线/在线双模式蒸馏与冲突检测', 'OFFLINE · LLM · FALLBACK', 'light'),
+      darkArrow(554, 71, 576, 71, markerId),
+      darkNode(578, 40, 174, 62, '隔离预览 · 零覆写并入', 'STAGING · ZIP + 量化评测', 'blue')
     ].join('')
   );
 }

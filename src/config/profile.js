@@ -16,7 +16,7 @@ export const PROFILE = {
   emailPlaceholder: '[待替换为你的公开求职邮箱]',
   emailValue: '1467903262@qq.com',
   heroMetrics: [
-    { label: '已交付公开项目', value: '4', unit: '项', note: '含 3 个在线可体验链接' },
+    { label: '已交付公开项目', value: '4', unit: '项', note: '含 2 个在线可体验链接' },
     { label: '财务对账试算误差', value: '0.00', unit: '元', note: '60+60 笔样本全闭合' },
     { label: '边界压力评测', value: '10/10', unit: 'PASS', note: '浏览器一键现场复验' }
   ]

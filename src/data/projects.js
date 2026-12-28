@@ -85,40 +85,37 @@ export const CORE_PROJECTS = [
     links: [
       { label: 'GitHub 仓库', href: 'https://github.com/2815005231-code/auto-video-editor', external: true, primary: true }
     ]
+  },
+  {
+    id: 'distiller',
+    group: 'enterprise',
+    codeTag: '04 · Python · Streamlit · 双模式 LLM · Obsidian',
+    badge: '主线项目 04 · 知识库蒸馏与安全工作流',
+    title: 'Knowledge Distiller',
+    shortSummary: '本地资料蒸馏与安全知识库助手',
+    subtitle: '本地资料蒸馏与安全知识库助手',
+    problem:
+      '本地散乱资料（Markdown / Word / PDF / HTML / 表格 / 字幕）直接全丢给大模型不仅烧 Token、易因损坏文件卡死，还存在密钥隐私泄密和覆盖污染现有知识库的风险；无 API Key 时也无法零成本试用。',
+    architectureNote:
+      '采用「只读体检脱敏 → 双模式蒸馏 → 隔离预览 → 零覆写并入」4 层白盒流水线：源目录全程零写入，默认离线规则引擎零成本兜底，可选接入在线大模型并自动校验降级，兼顾隐私安全与端到端可复验性。',
+    highlights: [
+      '只读扫描与两级脱敏：源目录全程零写入，os.walk 原地剪枝防卡死；文件名黑名单拦截 + 正文 5 类正则内存打码。',
+      '离线 / 在线双模式引擎：默认零成本离线规则引擎兜底，可选接入 Gemini / OpenAI 兼容接口；内置 12,000 字符压缩、JSON 围栏清理、字段校验与重试降级。',
+      '零覆写并入与评测闭环：先落隔离预览区，二次确认后再增量并入 Obsidian；内置真实双链白名单、新旧观点冲突检测，配合 9 份全场景样本与端到端断言测试。'
+    ],
+    metrics: [
+      { label: '隐私正则打码', value: '5 类' },
+      { label: '长文压缩上限', value: '12,000 字' },
+      { label: '全场景演示样本', value: '9 份' },
+      { label: '开源协议', value: 'MIT' }
+    ],
+    links: [
+      { label: 'GitHub 仓库', href: 'https://github.com/2815005231-code/knowledge-distiller', external: true, primary: true }
+    ]
   }
 ];
 
-export const FEATURED_SANDBOX_PROJECT = {
-  id: 'glassHarbor',
-  group: 'sandbox',
-  codeTag: '04 · 3D SANDBOX · PBR',
-  badge: '精选创意工程 · 3D 交互沙盒',
-  title: '玻璃方盒 · 月夜仙境海港',
-  shortSummary: 'Three.js 微缩海港生态沙盒与同源资产《单品精修管理台》',
-  subtitle: 'Three.js + Vite 交互式微缩海港生态沙盒与独立《单品精修管理台》',
-  problem:
-    '复杂 3D 交互场景往往面临“模型代码与主场景耦合难以单品调试、材质失真发塑料感、以及多状态光影天气切换卡顿”等工程难题。',
-  architectureNote:
-    '主场景与独立《单品精修管理台》100% 共用同一套 src/assets/*.js 资产模块，实现资产检视与世界组装彻底解耦；核心材质升级为 Poly Haven CC0 实拍扫描 PBR 贴图与双 HDRI 环境反射，并配 GitHub Actions 多页自动构建上线。',
-  highlights: [
-    '纯代码生成五层地质剖面、6 间发光地下洞室、云端《天空之城》、360° 旋转灯塔与 9 位连续漫步居民；',
-    'GLSL 真实水体焦散 + 24 小时连续光影 + 四季 / 7 种天气 / 3 类节日 / 5 层独立分层显示状态机；',
-    '内置 Web Audio 纯代码合成北欧氛围音乐与海浪风雨环境声，配套 360° 尺寸标注《单品精修管理台》。'
-  ],
-  metrics: [
-    { label: '复用核心资产', value: '9 组' },
-    { label: '天气状态机', value: '7 种' },
-    { label: '地下发光洞室', value: '6 间' },
-    { label: '自动部署构建', value: '双页面' }
-  ],
-  links: [
-    { label: '打开海港主场景', href: 'https://2815005231-code.github.io/glass-harbor-town/', external: true, primary: true },
-    { label: '打开单品精修管理台', href: 'https://2815005231-code.github.io/glass-harbor-town/workbench.html', external: true },
-    { label: 'GitHub 仓库', href: 'https://github.com/2815005231-code/glass-harbor-town', external: true }
-  ]
-};
-
-export const ALL_PROJECTS = [...CORE_PROJECTS, FEATURED_SANDBOX_PROJECT];
+export const ALL_PROJECTS = [...CORE_PROJECTS];
 
 export const BAD_CASES = [
   {
