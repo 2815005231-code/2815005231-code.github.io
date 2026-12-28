@@ -11,10 +11,10 @@ export const PROFILE = {
   availabilityBadge: '2027 届 · 面向深圳全职 / 实习机会',
   githubUrl: 'https://github.com/2815005231-code',
   githubHandle: '2815005231-code',
-  // 为保护隐私，公开页面默认不硬编码私人手机号/微信号/个人邮箱；确认后可随时替换此处
-  emailConfigured: false,
+  // 公开求职联系邮箱（页脚提供 mailto 与一键复制按钮）
+  emailConfigured: true,
   emailPlaceholder: '[待替换为你的公开求职邮箱]',
-  emailValue: '',
+  emailValue: '1467903262@qq.com',
   heroMetrics: [
     { label: '已交付公开项目', value: '4', unit: '项', note: '含 3 个在线可体验链接' },
     { label: '财务对账试算误差', value: '0.00', unit: '元', note: '60+60 笔样本全闭合' },

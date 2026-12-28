@@ -10,6 +10,7 @@ import { formatCents } from '../core/money.js';
 import {
   DEFAULT_RECONCILE_CONFIG,
   EXC_CANCELLED_PAID,
+  MATCH_COMBINED,
   reconcile
 } from '../core/reconciler.js';
 import { escapeHtml } from './escape.js';
@@ -294,6 +295,13 @@ export function initWorkbench({
       return true;
     });
 
+    const combinedMatches = res.matches.filter((m) => m.matchType === MATCH_COMBINED);
+    const combinedOrdersCount = combinedMatches.reduce((sum, m) => sum + m.orderIds.length, 0);
+    const parityNoteHtml =
+      combinedMatches.length > 0 && s.matchedOrderCount !== s.matchedFlowCount
+        ? `<p class="wb-parity-note">注：含 ${combinedMatches.length} 笔合并付款覆盖 ${combinedOrdersCount} 笔订单，故 ${s.matchedFlowCount} 条核销明细对应 ${s.matchedOrderCount} 笔订单</p>`
+        : '';
+
     const excRowsHtml = filteredExc
       .map((exc, idx) => {
         const isHigh = exc.exceptionType === EXC_CANCELLED_PAID;
@@ -303,7 +311,12 @@ export function initWorkbench({
               <span class="chip ${isHigh ? 'chip-danger' : 'chip-warn'}">${escapeHtml(exc.exceptionType)}</span>
             </th>
             <td data-label="客户名/对方户名">${escapeHtml(exc.customerName)}</td>
-            <td data-label="差额" class="num mono">${formatCents(exc.diffCents, { showSign: true })}</td>
+            <td data-label="差额" class="num mono">
+              <span class="diff-cell-stack">
+                <span>${formatCents(exc.diffCents, { showSign: true })}</span>
+                ${isHigh ? `<span class="diff-sub-note" title="已取消订单仍实收 ¥${formatCents(exc.receivedCents)}">已取消仍实收</span>` : ''}
+              </span>
+            </td>
             <td data-label="置信度">
               <span class="chip ${exc.confidence === '高' ? 'chip-conf-high' : 'chip-conf-mid'}">${escapeHtml(exc.confidence || '中')}</span>
             </td>
@@ -367,6 +380,8 @@ export function initWorkbench({
           <div class="kpi-sub">100% 整数分核算</div>
         </div>
       </div>
+
+      ${parityNoteHtml}
 
       <div class="balance-strip ${balanceOk ? 'balance-ok' : 'balance-fail'}">
         <div class="balance-title">

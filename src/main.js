@@ -33,7 +33,17 @@ function initHeroAndFooter() {
 
   const emailPart =
     PROFILE.emailConfigured && PROFILE.emailValue
-      ? `<span class="footer-sep" aria-hidden="true">|</span><span>求职邮箱：<a href="mailto:${escapeHtml(PROFILE.emailValue)}">${escapeHtml(PROFILE.emailValue)}</a></span>`
+      ? `
+        <span class="footer-sep" aria-hidden="true">|</span>
+        <span class="footer-email-group">
+          <span>求职邮箱：<a id="footerEmailLink" href="mailto:${escapeHtml(PROFILE.emailValue)}">${escapeHtml(PROFILE.emailValue)}</a></span>
+          <button type="button" class="footer-copy-btn" id="copyEmailBtn" data-copy-text="${escapeHtml(PROFILE.emailValue)}">
+            <span class="copy-btn-icon">${ICONS.copy}</span>
+            <span class="copy-btn-label">复制邮箱</span>
+          </button>
+          <span class="sr-only" id="copyEmailStatus" role="status" aria-live="polite"></span>
+        </span>
+      `
       : '';
 
   document.querySelector('#footerContact').innerHTML = `
@@ -47,6 +57,70 @@ function initHeroAndFooter() {
       隐私与安全声明：本页财务对账引擎 100% 在你的浏览器本地运行，上传的 CSV/XLSX 不会离开你的设备；可选填写的 API Key 仅存当前内存，关闭页面即清除。
     </p>
   `;
+
+  setupCopyEmailButton();
+}
+
+function legacyCopyText(text) {
+  const previousFocus = document.activeElement;
+  const field = Object.assign(document.createElement('textarea'), { value: text });
+  field.setAttribute('readonly', '');
+  field.style.cssText = 'position:fixed;inset-block-start:0;opacity:0';
+  document.body.append(field);
+  field.select();
+  try {
+    return document.execCommand('copy');
+  } finally {
+    field.remove();
+    previousFocus?.focus({ preventScroll: true });
+  }
+}
+
+function setupCopyEmailButton() {
+  const btn = document.querySelector('#copyEmailBtn');
+  const statusEl = document.querySelector('#copyEmailStatus');
+  if (!btn || !statusEl) return;
+
+  const iconEl = btn.querySelector('.copy-btn-icon');
+  const labelEl = btn.querySelector('.copy-btn-label');
+  let copyTimer = null;
+  let lastMessage = '';
+
+  const showFeedback = (ok) => {
+    clearTimeout(copyTimer);
+    delete btn.dataset.copied;
+    delete btn.dataset.failed;
+    let message = ok ? '已复制' : '复制失败';
+    if (message === lastMessage) message += '\u00A0';
+    lastMessage = message;
+
+    btn.dataset[ok ? 'copied' : 'failed'] = '';
+    iconEl.innerHTML = ok ? ICONS.check : ICONS.copy;
+    labelEl.textContent = ok ? '已复制' : '复制失败';
+    statusEl.textContent = '';
+    requestAnimationFrame(() => {
+      statusEl.textContent = message;
+    });
+
+    copyTimer = setTimeout(() => {
+      delete btn.dataset.copied;
+      delete btn.dataset.failed;
+      iconEl.innerHTML = ICONS.copy;
+      labelEl.textContent = '复制邮箱';
+      statusEl.textContent = '';
+    }, 2000);
+  };
+
+  btn.addEventListener('click', async () => {
+    const text = btn.getAttribute('data-copy-text') || '';
+    if (!text) return;
+    try {
+      await navigator.clipboard.writeText(text);
+      showFeedback(true);
+    } catch {
+      showFeedback(legacyCopyText(text));
+    }
+  });
 }
 
 function setupDialogLightDismissFallback() {

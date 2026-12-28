@@ -13,6 +13,7 @@ import { formatCents } from '../core/money.js';
 import {
   EXC_CANCELLED_PAID,
   EXC_DUPLICATE,
+  MATCH_COMBINED,
   MATCH_EXACT
 } from '../core/reconciler.js';
 
@@ -165,6 +166,7 @@ export function initHeroTopology({ container, onSelectException, onSelectMatch }
       </div>
       <div class="topo-stage" id="topoStage"></div>
       <div class="topo-legend" id="topoLegend" role="group" aria-label="按对账类型筛选雷达节点"></div>
+      <p class="topo-closure" id="topoClosure"></p>
       <p class="topo-hint">悬停预览单笔 · 点击节点溯源 · 点中心重置</p>
     </div>
   `;
@@ -173,6 +175,7 @@ export function initHeroTopology({ container, onSelectException, onSelectMatch }
   const statusText = container.querySelector('#topoStatusText');
   const stageEl = container.querySelector('#topoStage');
   const legendEl = container.querySelector('#topoLegend');
+  const closureEl = container.querySelector('#topoClosure');
 
   const prefersReduced =
     typeof window !== 'undefined' &&
@@ -409,10 +412,40 @@ export function initHeroTopology({ container, onSelectException, onSelectMatch }
     stageEl.appendChild(svg);
   }
 
+  function updateClosureText(result) {
+    if (!closureEl || !result?.summary) return;
+    const s = result.summary;
+    const combinedMatches = (result.matches || []).filter((m) => m.matchType === MATCH_COMBINED);
+    const combinedOrdersCount = combinedMatches.reduce((sum, m) => sum + m.orderIds.length, 0);
+    const extraOrders = s.matchedOrderCount - s.matchedFlowCount;
+    const orderSideExc = (result.exceptions || []).filter(
+      (e) => e.orderId && e.exceptionType !== EXC_DUPLICATE
+    ).length;
+    const flowOnlyExc = (result.exceptions || []).length - orderSideExc;
+    const cancelledUnpaid = Math.max(0, s.totalOrders - s.matchedOrderCount - orderSideExc);
+
+    const mergePart =
+      combinedMatches.length > 0 && extraOrders > 0
+        ? `（含 ${combinedMatches.length} 笔 ${combinedOrdersCount} 单合并）`
+        : '';
+    const unpaidCancelPart = cancelledUnpaid > 0 ? ` + ${cancelledUnpaid} 笔取消未收` : '';
+    const flowOnlyPart = flowOnlyExc > 0 ? `；另 ${flowOnlyExc} 条为重复/未知流水` : '';
+
+    closureEl.textContent =
+      `口径闭环：${s.matchedFlowCount} 条核销${mergePart}= ${s.matchedOrderCount} 单 + ${orderSideExc} 单异常${unpaidCancelPart} = ${s.totalOrders} 笔订单${flowOnlyPart}`;
+  }
+
   function renderLegend() {
     legendEl.innerHTML = '';
     legendButtons = new Map();
-    for (const cat of CATEGORIES) {
+    CATEGORIES.forEach((cat, idx) => {
+      if (idx === 2) {
+        const sep = document.createElement('span');
+        sep.className = 'topo-legend-sep';
+        sep.setAttribute('aria-hidden', 'true');
+        legendEl.appendChild(sep);
+      }
+
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'topo-legend-btn mono';
@@ -444,7 +477,7 @@ export function initHeroTopology({ container, onSelectException, onSelectMatch }
 
       legendEl.appendChild(btn);
       legendButtons.set(cat.key, btn);
-    }
+    });
   }
 
   function update(result) {
@@ -453,6 +486,7 @@ export function initHeroTopology({ container, onSelectException, onSelectMatch }
     currentCounts = built.counts;
     renderSvg(built.nodes);
     renderLegend();
+    updateClosureText(result);
     applyHighlightState(null);
   }
 

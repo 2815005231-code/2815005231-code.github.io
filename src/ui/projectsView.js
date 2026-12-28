@@ -23,7 +23,7 @@ function renderInspector(project) {
   return `
     <div class="inspector-inner">
       <div class="inspector-head">
-        <div>
+        <div class="inspector-title-group">
           <span class="mono-eyebrow mono-eyebrow-dark">${escapeHtml(project.codeTag)}</span>
           <h3 class="serif-sub">${escapeHtml(project.title)}</h3>
           <p class="inspector-sub">${escapeHtml(project.subtitle)}</p>
