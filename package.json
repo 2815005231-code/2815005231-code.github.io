@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "殷允震个人求职作品集官网与企业级财务对账 AI 浏览器工作台",
+  "description": "Clark Yin 个人求职作品集官网与企业级财务对账 AI 浏览器工作台",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

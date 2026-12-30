@@ -28,7 +28,7 @@ function renderInspector(project) {
           <h3 class="serif-sub">${escapeHtml(project.title)}</h3>
           <p class="inspector-sub">${escapeHtml(project.subtitle)}</p>
         </div>
-        <div class="inspector-links">${linksHtml}</div>
+        ${linksHtml ? `<div class="inspector-links">${linksHtml}</div>` : ''}
       </div>
 
       <div class="diagram-box-dark" role="figure" aria-label="${escapeHtml(project.title)}白盒架构图">

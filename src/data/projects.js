@@ -55,8 +55,7 @@ export const CORE_PROJECTS = [
       { label: '离线查词兜底', value: 'ECDICT' }
     ],
     links: [
-      { label: '在线体验', href: 'https://read.prism-english-yin.site', external: true, primary: true },
-      { label: 'GitHub 仓库', href: 'https://github.com/2815005231-code/prism-read', external: true }
+      { label: '在线体验', href: 'https://read.prism-english-yin.site', external: true, primary: true }
     ]
   },
   {
@@ -82,9 +81,7 @@ export const CORE_PROJECTS = [
       { label: '默认配音语速', value: '1.2x' },
       { label: '开源协议', value: 'PolyForm' }
     ],
-    links: [
-      { label: 'GitHub 仓库', href: 'https://github.com/2815005231-code/auto-video-editor', external: true, primary: true }
-    ]
+    links: []
   },
   {
     id: 'distiller',
@@ -109,9 +106,7 @@ export const CORE_PROJECTS = [
       { label: '全场景演示样本', value: '9 份' },
       { label: '开源协议', value: 'MIT' }
     ],
-    links: [
-      { label: 'GitHub 仓库', href: 'https://github.com/2815005231-code/knowledge-distiller', external: true, primary: true }
-    ]
+    links: []
   }
 ];
 

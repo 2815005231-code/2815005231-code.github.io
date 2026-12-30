@@ -31,10 +31,18 @@ function initHeroAndFooter() {
     )
     .join('');
 
+  const githubPart =
+    PROFILE.githubUrl && PROFILE.githubHandle
+      ? `
+        <a href="${escapeHtml(PROFILE.githubUrl)}" target="_blank" rel="noopener noreferrer">
+          GitHub · ${escapeHtml(PROFILE.githubHandle)} ${ICONS.externalLink}
+        </a>
+      `
+      : '';
+
   const emailPart =
     PROFILE.emailConfigured && PROFILE.emailValue
       ? `
-        <span class="footer-sep" aria-hidden="true">|</span>
         <span class="footer-email-group">
           <span>求职邮箱：<a id="footerEmailLink" href="mailto:${escapeHtml(PROFILE.emailValue)}">${escapeHtml(PROFILE.emailValue)}</a></span>
           <button type="button" class="footer-copy-btn" id="copyEmailBtn" data-copy-text="${escapeHtml(PROFILE.emailValue)}">
@@ -46,13 +54,13 @@ function initHeroAndFooter() {
       `
       : '';
 
+  const footerLinkItems = [githubPart, emailPart].filter(Boolean);
+  const footerLinksHtml = footerLinkItems.length
+    ? `<div class="footer-links">${footerLinkItems.join('<span class="footer-sep" aria-hidden="true">|</span>')}</div>`
+    : '';
+
   document.querySelector('#footerContact').innerHTML = `
-    <div class="footer-links">
-      <a href="${escapeHtml(PROFILE.githubUrl)}" target="_blank" rel="noopener noreferrer">
-        GitHub · ${escapeHtml(PROFILE.githubHandle)} ${ICONS.externalLink}
-      </a>
-      ${emailPart}
-    </div>
+    ${footerLinksHtml}
     <p class="footer-privacy">
       隐私与安全声明：本页财务对账引擎 100% 在你的浏览器本地运行，上传的 CSV/XLSX 不会离开你的设备；可选填写的 API Key 仅存当前内存，关闭页面即清除。
     </p>
