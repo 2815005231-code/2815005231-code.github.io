@@ -1,5 +1,5 @@
 /**
- * 四大真实已验证项目档案与 3 个真实 Bad Case 复盘库。
+ * 五大真实已验证项目档案与 3 个真实 Bad Case 复盘库。
  * 全部信息均核对自本地源码、plan.md、lessons.md 与 GitHub 仓库 README，零虚构数据。
  */
 
@@ -55,7 +55,8 @@ export const CORE_PROJECTS = [
       { label: '离线查词兜底', value: 'ECDICT' }
     ],
     links: [
-      { label: '在线体验', href: 'https://read.prism-english-yin.site', external: true, primary: true }
+      { label: '在线体验', href: 'https://read.prism-english-yin.site', external: true, primary: true },
+      { label: 'GitHub 仓库', href: 'https://github.com/2815005231-code/prism-read', external: true }
     ]
   },
   {
@@ -81,7 +82,9 @@ export const CORE_PROJECTS = [
       { label: '默认配音语速', value: '1.2x' },
       { label: '开源协议', value: 'PolyForm' }
     ],
-    links: []
+    links: [
+      { label: 'GitHub 仓库', href: 'https://github.com/2815005231-code/auto-video-editor', external: true, primary: true }
+    ]
   },
   {
     id: 'distiller',
@@ -106,7 +109,36 @@ export const CORE_PROJECTS = [
       { label: '全场景演示样本', value: '9 份' },
       { label: '开源协议', value: 'MIT' }
     ],
-    links: []
+    links: [
+      { label: 'GitHub 仓库', href: 'https://github.com/2815005231-code/knowledge-distiller', external: true, primary: true }
+    ]
+  },
+  {
+    id: 'claudeWinGuard',
+    group: 'enterprise',
+    codeTag: '05 · AI SECURITY · POWERSHELL',
+    badge: '主线项目 05 · 本地 AI 环境安全治理',
+    title: 'claude-win-guard',
+    shortSummary: 'Windows 本地 AI 开发环境网络边界防护、防火墙 Kill Switch 与安全加固工具',
+    subtitle: 'Windows 本地 AI 开发环境网络边界防护与非破坏式安全加固工具',
+    problem:
+      '在 Windows 本地使用海外 AI 编程工具（如 Claude Code）时，常面临 WebRTC / IPv6 / DNS 旁路泄露、断线回落直连，以及 AI 代理越权读取桌面或敏感配置目录等安全隐患；而未签名的第三方 .exe 防护工具又易被误报且难以审计。',
+    architectureNote:
+      '坚持“零依赖、全透明、防锁死、可回滚”系统工程原则：纯原生 PowerShell 5.1 实现无第三方二进制依赖；以 Windows 防火墙默认出站阻断（Kill Switch）先放行后拦截构筑底层网络边界，配 SYSTEM 级开机自动解锁兜底与 4/4 Socket 实弹拦截自检，并对浏览器与 Claude Code 配置采用标记块增量合并。',
+    highlights: [
+      '确定性防火墙 Kill Switch 与防锁死兜底：严格模式先放行指定通道与 DHCP 续约再阻断物理网卡出站，消除断流窗口；注册 SYSTEM 权限开机计划任务（ClaudeWinGuard-StartupReset），异常关机重启自动解锁绝不锁死断网。',
+      '4/4 模拟绕过实弹拦截自检：内置 [4] / -DrillOnly 实弹测试，强绑物理网卡直连外部与国内 TCP 443 / UDP 53 端口并复核代理出口连通性，用真实 Socket 断言替代“凭感觉配置”。',
+      'AI 代理最小权限与非破坏式卸载：自动探测本机路径零隐私硬编码（状态保存在忽略入库的 local-config.json）；交互勾选式禁用浏览器 WebRTC/定位，向 ~/.claude/settings.json 合并写入禁遥测与 12 条敏感目录读写黑名单，支持标记块精准卸载零残留。'
+    ],
+    metrics: [
+      { label: '实弹拦截断言', value: '4 / 4' },
+      { label: '原生零依赖', value: 'PS 5.1' },
+      { label: '可选加固模块', value: '5 项' },
+      { label: '开源协议', value: 'MIT' }
+    ],
+    links: [
+      { label: 'GitHub 仓库', href: 'https://github.com/2815005231-code/claude-win-guard', external: true, primary: true }
+    ]
   }
 ];
 

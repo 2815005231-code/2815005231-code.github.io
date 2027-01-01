@@ -1,6 +1,6 @@
 /**
  * Antimetal 风格矢量图形与蓝图插图库：
- * 1. 四大项目暗色曜石面板矢量架构图（1px 工程线条 + 高对比文字）
+ * 1. 五大项目暗色曜石面板矢量架构图（1px 工程线条 + 高对比文字）
  * 2. 3 个真实 Bad Case 工程蓝图线框图（浅灰网格底 + 靛蓝制图线）
  */
 
@@ -109,19 +109,42 @@ export function renderArchitectureDiagram(projectId) {
     );
   }
 
-  return wrapDarkSvg(
-    'Knowledge Distiller 本地资料蒸馏与安全知识库助手',
-    markerId,
-    [
-      darkNode(8, 40, 150, 62, '多格式只读扫描与剪枝', 'OS.WALK · SHA-256', 'default'),
-      darkArrow(160, 71, 182, 71, markerId),
-      darkNode(184, 40, 144, 62, '两级隐私拦截与脱敏', 'BLACKLIST · 5 REGEX', 'amber'),
-      darkArrow(330, 71, 352, 71, markerId),
-      darkNode(354, 32, 198, 78, '离线/在线双模式蒸馏与冲突检测', 'OFFLINE · LLM · FALLBACK', 'light'),
-      darkArrow(554, 71, 576, 71, markerId),
-      darkNode(578, 40, 174, 62, '隔离预览 · 零覆写并入', 'STAGING · ZIP + 量化评测', 'blue')
-    ].join('')
-  );
+  if (projectId === 'distiller') {
+    return wrapDarkSvg(
+      'Knowledge Distiller 本地资料蒸馏与安全知识库助手',
+      markerId,
+      [
+        darkNode(8, 40, 150, 62, '多格式只读扫描与剪枝', 'OS.WALK · SHA-256', 'default'),
+        darkArrow(160, 71, 182, 71, markerId),
+        darkNode(184, 40, 144, 62, '两级隐私拦截与脱敏', 'BLACKLIST · 5 REGEX', 'amber'),
+        darkArrow(330, 71, 352, 71, markerId),
+        darkNode(354, 32, 198, 78, '离线/在线双模式蒸馏与冲突检测', 'OFFLINE · LLM · FALLBACK', 'light'),
+        darkArrow(554, 71, 576, 71, markerId),
+        darkNode(578, 40, 174, 62, '隔离预览 · 零覆写并入', 'STAGING · ZIP + 量化评测', 'blue')
+      ].join('')
+    );
+  }
+
+  if (projectId === 'claudeWinGuard') {
+    return wrapDarkSvg(
+      'claude-win-guard 本地 AI 环境安全加固工具',
+      markerId,
+      [
+        darkNode(10, 40, 138, 62, '本机环境自动探测', 'PS 5.1 · ZERO DEPS', 'default'),
+        darkArrow(150, 71, 180, 71, markerId),
+        darkNode(182, 32, 170, 78, '防火墙出站硬锁引擎', 'KILL SWITCH · 2 MODES', 'light'),
+        darkArrow(354, 56, 388, 40, markerId),
+        darkArrow(354, 86, 388, 102, markerId),
+        darkNode(390, 14, 172, 50, '4/4 Socket 实弹拦截', 'TCP 443 · UDP 53 DRILL', 'amber'),
+        darkNode(390, 78, 172, 52, '浏览器 & Agent 加固', 'WEBRTC · DENY RULES', 'default'),
+        darkArrow(564, 39, 598, 60, markerId),
+        darkArrow(564, 104, 598, 82, markerId),
+        darkNode(600, 40, 150, 62, '防锁死自愈 · 卸载', 'SYSTEM TASK · ROLLBACK', 'blue')
+      ].join('')
+    );
+  }
+
+  return '';
 }
 
 /**
