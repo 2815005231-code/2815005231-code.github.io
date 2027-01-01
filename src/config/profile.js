@@ -14,7 +14,7 @@ export const PROFILE = {
   // 公开求职联系邮箱（页脚提供 mailto 与一键复制按钮）
   emailConfigured: true,
   emailPlaceholder: '[待替换为你的公开求职邮箱]',
-  emailValue: '1467903262@qq.com',
+  emailValue: 'yyzyyz2027@foxmail.com',
   heroMetrics: [
     { label: '已交付公开项目', value: '5', unit: '项', note: '含 2 个在线可体验链接' },
     { label: '财务对账试算误差', value: '0.00', unit: '元', note: '60+60 笔样本全闭合' },
